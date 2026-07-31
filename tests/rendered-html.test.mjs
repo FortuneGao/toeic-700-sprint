@@ -15,6 +15,12 @@ test("ships the TOEIC learning experience", async () => {
   assert.match(page, /分類練習/);
   assert.match(page, /模擬測驗/);
   assert.match(content, /export const vocabulary/);
+  assert.match(content, /expandedVocabulary/);
+  const generated = await readFile(new URL("app/vocabulary.generated.ts", root), "utf8");
+  assert.equal((generated.match(/"word":/g) ?? []).length, 2878);
+  assert.match(page, /3,000|toLocaleString/);
+  assert.match(page, /vocabPageSize=48/);
+  assert.match(page, /phonetic/);
   assert.match(content, /export const questions/);
   assert.match(content, /makePlan/);
   assert.match(layout, /TOEIC 700 Sprint/);

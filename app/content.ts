@@ -1,4 +1,6 @@
-export type Vocab = { word: string; pos: string; zh: string; example: string; tag: string };
+import { expandedVocabulary } from "./vocabulary.generated";
+
+export type Vocab = { word: string; pos: string; zh: string; example: string; tag: string; phonetic?: string };
 export type Question = { part: number; prompt: string; choices: string[]; answer: number; explanation: string; audio?: string; passage?: string };
 
 const rawVocabulary = [
@@ -126,7 +128,10 @@ const rawVocabulary = [
   ["operate","v.","營運；操作","The shuttle operates every 20 minutes.","旅遊"],
 ] as const;
 
-export const vocabulary: Vocab[] = rawVocabulary.map(([word,pos,zh,example,tag]) => ({word,pos,zh,example,tag}));
+export const vocabulary: Vocab[] = [
+  ...rawVocabulary.map(([word,pos,zh,example,tag]) => ({word,pos,zh,example,tag})),
+  ...expandedVocabulary,
+].slice(0, 3000);
 
 export const questions: Question[] = [
   {part:1,prompt:"What is happening in the picture?",audio:"A woman is arranging documents on a shelf.",choices:["A woman is arranging documents on a shelf.","Some customers are waiting outside.","A shelf is being painted.","The documents have been mailed."],answer:0,explanation:"現在進行式 is arranging 描述正在整理文件的動作。"},
