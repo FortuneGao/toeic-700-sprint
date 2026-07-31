@@ -27,6 +27,24 @@ npm run dev
 npm run build
 ```
 
+## 獨立 Cloudflare Worker 網站
+
+本專案部署為獨立 Worker `toeic-700-sprint`，與 BPM Portal 的 `bpm-portal` Worker 及 `bpm-portal-db` D1 資料庫完全分離。TOEIC 網站目前只使用瀏覽器本機儲存學習進度，不連接 BPM 的資料或路由。
+
+已登入 Wrangler 後可單獨發布：
+
+```bash
+npm run deploy:cloudflare
+```
+
+```mermaid
+flowchart LR
+  Browser["Learner browser"] --> TOEIC["toeic-700-sprint Worker"]
+  TOEIC --> Assets["TOEIC static assets"]
+  Browser --> LocalStorage["Local learning progress"]
+  BPM["bpm-portal Worker"] --> D1["bpm-portal-db"]
+```
+
 ## 資料與版權
 
 題型、題數與時間依據 [ETS 2025 TOEIC Listening & Reading Examinee Handbook](https://www.ets.org/content/dam/ets-org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf) 整理。網站內練習題、例句與解析為原創學習內容，不含未授權之正式試題。
