@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[3632,[],""]
+3:I[8118,[],""]
+:HL["/toeic-700-sprint/_next/static/css/2701e9de9c194aa4.css","style"]
+0:{"rsc":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/toeic-700-sprint/_next/static/css/2701e9de9c194aa4.css","precedence":"next"}]],["$","html",null,{"lang":"zh-CN","children":["$","body",null,{"children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"kdNqVXDyJ9n8LyLKfhBBj"}
